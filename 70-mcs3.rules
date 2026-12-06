@@ -1,0 +1,5 @@
+# JLCooper MCS3 USB: grant the active local desktop user access to this device.
+# ID corroborated by JLCooper's original Windows INF and Kdenlive mediactrl.c.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="0760", ATTRS{idProduct}=="0001", TAG+="uaccess"
+# Original USB firmware exposes a vendor interface instead of HID/input.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0760", ATTR{idProduct}=="0001", TAG+="uaccess"
